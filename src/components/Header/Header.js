@@ -1,21 +1,20 @@
 import { Link } from 'react-router-dom'
-import { header } from '../../portfolio'
-import Navbar from '../Navbar/Navbar'
+import { about, contact } from '../../portfolio'
 import './Header.css'
 
-const Header = () => {
-  const { title } = header
-
-  return (
-    <header className='header center'>
-      <h3>
-        <Link to='/' className='link'>
-          {title}
-        </Link>
-      </h3>
-      <Navbar />
-    </header>
-  )
-}
+const Header = () => (
+  <header className="header">
+    <Link to="/" className="header__name">
+      {about.name}
+    </Link>
+    <nav aria-label="Main">
+      <Link to="/" state={{ scrollTo: 'projects' }}>
+        Projects
+      </Link>
+      <Link to="/blogs">Writing</Link>
+      <a href={`mailto:${contact.email}`}>Contact</a>
+    </nav>
+  </header>
+)
 
 export default Header

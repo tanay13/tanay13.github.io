@@ -1,0 +1,106 @@
+.raft {
+  width: 100%;
+  max-width: 300px;
+}
+
+.raft svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.raft__edge {
+  stroke: var(--line);
+}
+
+.raft__message {
+  fill: var(--accent);
+}
+
+.raft__message--vote-request {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.raft__node {
+  cursor: pointer;
+  outline: none;
+}
+
+.raft__hit {
+  fill: transparent;
+}
+
+.raft__node:focus-visible .raft__hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.raft__body {
+  fill: var(--bg);
+  stroke: var(--node);
+  stroke-width: 1.5;
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.raft__node:hover .raft__body {
+  stroke: var(--accent);
+}
+
+.raft__node text {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  user-select: none;
+}
+
+.raft__timer {
+  fill: none;
+  stroke: var(--node);
+  stroke-width: 1.5;
+}
+
+.raft__node--candidate .raft__body,
+.raft__node--candidate .raft__timer {
+  stroke: var(--accent);
+}
+
+.raft__node--leader .raft__body {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.raft__node--leader text {
+  fill: var(--bg);
+}
+
+.raft__node--down .raft__body {
+  stroke-dasharray: 3 4;
+}
+
+.raft__node--down text {
+  fill: var(--muted);
+}
+
+.raft figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.raft figcaption span {
+  display: block;
+}
+
+.raft .raft__status {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raft__message {
+    display: none;
+  }
+}

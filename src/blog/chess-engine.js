@@ -7,7 +7,14 @@ export const blogPost = {
 <p>I love chess and have spent so many hours playing it online, and building a chess engine was one of those projects I kept postponing for years. Last year I finally created the repository, opened a blank file, and started working on it.</p>
 <p>I wanted to build something real where a lot of the algorithms and concepts I had studied actually had to work together inside a single system. As the engine grew, the project naturally expanded into things like search, board representation, move generation, memory layout, and performance tradeoffs.</p>
 
+
 <p>This article is not a code walkthrough but just a personal learning log, a record of the ideas, implementation decisions, mistakes, and things I understood better while building a chess engine.</p>
+<p>
+  The source code for <b>Raven</b> is available on 
+  <a href="https://github.com/tanay13/raven">
+    GitHub
+  </a>
+</p>
 <div class="sep">♟</div>
 
 <h2>The Initial Plan</h2>

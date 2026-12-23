@@ -1,13 +1,12 @@
+import { contact } from '../../portfolio'
 import './Footer.css'
 
 const Footer = () => (
-  <footer className='footer'>
-    {/* <a
-      href='https://github.com/rajshekhar26/cleanfolio'
-      className='link footer__link'
-    >
-      Created By Raj Shekhar
-    </a> */}
+  <footer className="footer">
+    <p>
+      The best way to reach me is{' '}
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+    </p>
   </footer>
 )
 

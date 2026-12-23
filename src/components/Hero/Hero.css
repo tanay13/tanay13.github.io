@@ -1,0 +1,40 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 5rem;
+  padding: 4rem 0 6rem;
+}
+
+.hero p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.hero__headline {
+  max-width: 15em;
+  font-size: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding: 2rem 0 4rem;
+  }
+
+  .hero .raft {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}

@@ -1,8 +1,6 @@
 import { useEffect } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
-import Header from '../Header/Header'
-import Footer from '../Footer/Footer'
-import RelatedArticles from './RelatedArticles'
+import { useParams, Link } from 'react-router-dom'
+import PostList from '../PostList/PostList'
 import { blogs } from '../../portfolio'
 import './BlogPost.css'
 
@@ -19,7 +17,6 @@ const blogPosts = {
 
 const BlogPost = () => {
   const { slug } = useParams()
-  const navigate = useNavigate()
 
   const post = blogPosts[slug]
 
@@ -108,72 +105,43 @@ const BlogPost = () => {
     }
   }, [post])
 
-
   if (!post) {
     return (
-      <div className="blog-post">
-        <Header />
-        <div className="blog-post-not-found">
-          <h1>Post not found</h1>
-          <p>The article you&apos;re looking for doesn&apos;t exist.</p>
-          <Link to="/blogs" className="btn btn--outline">
-            Back to blog
-          </Link>
-        </div>
-        <Footer />
-      </div>
+      <main className="blog-post">
+        <h1>Post not found</h1>
+        <p className="blog-post__meta">
+          That article doesn&apos;t exist. <Link to="/blogs">See all posts</Link>
+        </p>
+      </main>
     )
   }
 
-  const tagLabel = post.tags?.slice(0, 2).join(' · ') || 'Article'
   const relatedArticles = getRelatedBlogs(blogs, slug, post.related)
 
   return (
-    <div className="blog-post">
-      <Header />
+    <main className="blog-post">
+      <article>
+        <h1>{post.title}</h1>
+        <p className="blog-post__meta">
+          {formatBlogDate(post.date)}, {post.readTime}
+        </p>
+        <div
+          className="blog-post__body"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
+      </article>
 
-      <header className="blog-post__hero">
-        <div className="blog-post__hero-inner">
-          <span className="blog-post__tag">{tagLabel}</span>
-          <h1 className="blog-post__title">{post.title}</h1>
-          <p className="blog-post__meta">
-            by {post.author} · {formatBlogDate(post.date)} · {post.readTime}
-          </p>
-        </div>
-      </header>
+      {relatedArticles.length > 0 && (
+        <aside className="blog-post__related">
+          <h2>More to read</h2>
+          <PostList posts={relatedArticles} />
+        </aside>
+      )}
 
-      <div className="blog-post__container">
-        <article className="blog-post__content">
-          <div
-            className="blog-post__body"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
-        </article>
-
-        <footer className="blog-post__footer">
-          {post.tags?.length ? (
-            <div className="blog-post__tags">
-              {post.tags.map((tag) => (
-                <span key={tag} className="blog-post__tag-pill">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => navigate('/blogs')}
-            className="blog-post__back-btn"
-          >
-            ← All posts
-          </button>
-        </footer>
-
-        <RelatedArticles articles={relatedArticles} />
-      </div>
-
-      <Footer />
-    </div>
+      <p className="blog-post__back">
+        <Link to="/blogs">All posts</Link>
+      </p>
+    </main>
   )
 }
 

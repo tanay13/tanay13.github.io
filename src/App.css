@@ -1,113 +1,28 @@
-:root,
-.light,
-.dark {
-  --clr-bg: #f5f0e8;
-  --clr-bg-alt: #ebe4d8;
-  --clr-fg: #1a1814;
-  --clr-fg-alt: #5c574f;
-  --clr-primary: #1a1814;
-  --clr-accent: #b42318;
-  --clr-hero: #12110f;
-  --clr-hero-fg: #f5f0e8;
-  --clr-border: rgba(26, 24, 20, 0.12);
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --blog-content-width: min(1100px, 94vw);
-  --shadow: none;
-}
-
 .app {
-  font-family: 'Poppins', sans-serif;
-  line-height: 1.5;
-  color: var(--clr-fg);
-  background-color: var(--clr-bg);
-  min-height: 100vh;
-}
-
-main {
-  max-width: 1200px;
-  width: 98%;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 .section {
-  margin-top: 5em;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, var(--measure));
+  gap: 1.5rem 3rem;
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--line);
 }
 
 .section__title {
-  text-align: center;
-  margin-bottom: 1em;
-  text-transform: uppercase;
+  font-size: 1.0625rem;
 }
 
-.center {
-  display: flex;
-  align-items: center;
-}
-
-.link {
-  color: var(--clr-primary);
-  text-underline-offset: 2px;
-}
-
-.link:hover,
-.link:focus {
-  text-decoration: underline;
-  color: var(--clr-accent);
-}
-
-.link--nav {
-  color: var(--clr-fg);
-  text-transform: lowercase;
-  font-weight: 500;
-}
-
-.link--icon {
-  color: var(--clr-fg);
-}
-
-.btn {
-  display: inline-flex;
-  cursor: pointer;
-  padding: 0.6em 1em;
-  font-weight: 500;
-  font-size: 0.95rem;
-  text-transform: none;
-  border-radius: 6px;
-}
-
-.btn--outline {
-  color: var(--clr-primary);
-  border: 1px solid var(--clr-fg-alt);
-  background: transparent;
-}
-
-.btn--outline:hover,
-.btn--outline:focus {
-  border-color: var(--clr-primary);
-}
-
-.btn--plain {
-  text-transform: none;
-  background-color: var(--clr-bg-alt);
-  border: 1px solid var(--clr-fg-alt);
-}
-
-.btn--icon {
-  padding: 0;
-}
-
-.btn--icon:hover,
-.btn--icon:focus {
-  color: var(--clr-primary);
-}
-
-.btn--icon:active {
-  transform: translateY(-5px);
-}
-
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .section {
-    margin-top: 4em;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.5rem 0;
+  }
+
+  .section__title {
+    font-size: 1.375rem;
   }
 }
