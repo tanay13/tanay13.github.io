@@ -8,10 +8,10 @@ const Hero = () => (
       <h1 className="hero__headline">{about.headline}</h1>
       <p>
         I&apos;m {about.name}, a computer science master&apos;s student at the
-        University of Colorado Boulder. I&apos;ve implemented Raft in Go, built
-        the pipeline behind a distributed video search service, and fine-tuned
-        language models with LoRA. I like understanding how things work from the
-        ground up.
+        University of Colorado Boulder. I like getting into the details of how
+        things work. Some of it comes from reading, and the rest from building
+        something and seeing where it breaks. Right now I&apos;m spending that
+        time on distributed systems, machine learning and AI engineering.
       </p>
       <p>
         Away from code, I&apos;m usually playing chess on{' '}
