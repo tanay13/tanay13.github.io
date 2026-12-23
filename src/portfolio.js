@@ -1,6 +1,6 @@
 const about = {
   name: 'Tanay Raj',
-  headline: 'I build distributed systems and the low-level code underneath them.',
+  headline: 'I work on distributed systems and machine learning.',
 }
 
 const links = [
@@ -23,6 +23,13 @@ const projects = [
       },
       { label: 'Demo video', url: 'https://youtu.be/fcFqwr2wwvo' },
     ],
+  },
+  {
+    name: 'SemEval-2027 DiCo-NLI',
+    description:
+      'Given two phrases, predict whether they mean the same thing or which one implies the other. On a team of three, I fine-tuned Qwen2.5 (1.5B and 7B) with LoRA and compared it with prompting. The 7B model reached 0.835 weighted F1 on the development set, against 0.537 with 8-shot prompting. A variant trained for consistency is part of our final 0.847 ensemble.',
+    stack: ['Python', 'LoRA', 'Qwen2.5', 'Slurm'],
+    links: [{ label: 'Code', url: 'https://github.com/tanay13/NLP-SemEval' }],
   },
   {
     name: 'GlitchMesh',
@@ -63,12 +70,6 @@ const smallerProjects = [
     description:
       'A hackathon agent that plans church care visits. Code checks every plan, and a person approves it.',
     url: 'https://github.com/tanay13/careflow-gloo-hack',
-  },
-  {
-    name: 'SemEval-2027 NLI',
-    description:
-      'Team entry for a language inference task. I fine-tuned Qwen2.5 (1.5B and 7B) with LoRA.',
-    url: 'https://github.com/tanay13/NLP-SemEval',
   },
   {
     name: 'Codetropy',
